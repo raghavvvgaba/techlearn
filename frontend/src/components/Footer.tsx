@@ -3,7 +3,7 @@ import React from 'react';
 const Footer: React.FC = () => {
   return (
     <footer className="bg-[#020617] text-white py-16 px-4 md:px-8 border-t border-white/5">
-      <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-12 mb-20">
+      <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-12 mb-8">
         <div>
           <h3 className="font-bold mb-6 text-sm uppercase tracking-widest opacity-80">Connect</h3>
           <ul className="space-y-4 text-sm opacity-60">
@@ -29,7 +29,7 @@ const Footer: React.FC = () => {
           </ul>
         </div>
       </div>
-      <div className="max-w-7xl mx-auto relative h-32 md:h-48 flex items-end overflow-hidden">
+      <div className="max-w-7xl mx-auto relative h-24 md:h-36 flex items-end overflow-hidden">
          <h2 className="text-[12vw] md:text-[8vw] font-black leading-none select-none pointer-events-none opacity-20 -mb-4 whitespace-nowrap">
             techlearn<span className="font-light italic font-serif">Solutions</span>
          </h2>

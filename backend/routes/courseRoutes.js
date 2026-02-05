@@ -1,7 +1,5 @@
 import express from 'express';
 import Course from '../models/Course.js';
-import Section from '../models/Section.js';
-
 const router = express.Router();
 
 // @route   GET /api/courses
@@ -10,7 +8,6 @@ const router = express.Router();
 router.get('/', async (req, res) => {
   try {
     const courses = await Course.find()
-      .populate('sections')
       .sort({ createdAt: -1 });
 
     res.json(courses);
@@ -24,8 +21,7 @@ router.get('/', async (req, res) => {
 // @access  Public
 router.get('/:id', async (req, res) => {
   try {
-    const course = await Course.findById(req.params.id)
-      .populate('sections');
+    const course = await Course.findById(req.params.id);
 
     if (!course) {
       return res.status(404).json({ message: 'Course not found' });
@@ -42,17 +38,14 @@ router.get('/:id', async (req, res) => {
 // @access  Public
 router.get('/:courseId/sections', async (req, res) => {
   try {
-    const course = await Course.findById(req.params.courseId)
-      .populate({
-        path: 'sections',
-        options: { sort: { order: 1 } }
-      });
+    const course = await Course.findById(req.params.courseId);
 
     if (!course) {
       return res.status(404).json({ message: 'Course not found' });
     }
 
-    res.json(course.sections);
+    const sortedSections = [...course.sections].sort((a, b) => a.order - b.order);
+    res.json(sortedSections);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -63,7 +56,12 @@ router.get('/:courseId/sections', async (req, res) => {
 // @access  Public
 router.get('/:courseId/sections/:sectionId', async (req, res) => {
   try {
-    const section = await Section.findById(req.params.sectionId);
+    const course = await Course.findById(req.params.courseId);
+    if (!course) {
+      return res.status(404).json({ message: 'Course not found' });
+    }
+
+    const section = course.sections.id(req.params.sectionId);
 
     if (!section) {
       return res.status(404).json({ message: 'Section not found' });
