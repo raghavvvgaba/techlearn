@@ -1,10 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { useTheme } from './ThemeContext';
 
 const Footer: React.FC = () => {
-  const { theme } = useTheme();
-
   return (
     <motion.footer 
       initial={{ opacity: 0 }}
