@@ -12,6 +12,15 @@ dist
 dist-ssr
 *.local
 
+# Build outputs
+build
+.cache
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -22,3 +31,14 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# OS files
+Thumbs.db
+
+# Testing
+coverage
+.nyc_output
+
+# Misc
+*.pem
+.cache

@@ -3,14 +3,15 @@ import { cn } from '../lib/utils';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
 interface Section {
-  id: number;
+  _id: string;
   title: string;
+  order: number;
 }
 
 interface SidebarProps {
   sections: Section[];
-  activeSection: number;
-  setActiveSection: (id: number) => void;
+  activeSection: string | null;
+  setActiveSection: (id: string | null) => void;
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
   isMobile: boolean;
@@ -51,20 +52,20 @@ const Sidebar: React.FC<SidebarProps> = ({
           <div className="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-2">
             {sections.map((section) => (
               <button
-                key={section.id}
+                key={section._id}
                 onClick={() => {
-                  setActiveSection(section.id);
+                  setActiveSection(section._id);
                   setIsOpen(false);
                 }}
                 className={cn(
                   "w-full text-left p-4 rounded-xl border transition-all",
-                  activeSection === section.id
+                  activeSection === section._id
                     ? "border-primary bg-primary/10 text-primary shadow-[0_0_20px_rgba(37,99,235,0.15)]"
                     : "border-border/40 hover:bg-muted"
                 )}
               >
                 <div className="flex items-center gap-4">
-                  <span className="font-bold opacity-60 text-sm">{section.id}</span>
+                  <span className="font-bold opacity-60 text-sm">{section.order}</span>
                   <span className="font-semibold">{section.title}</span>
                 </div>
               </button>
@@ -94,22 +95,22 @@ const Sidebar: React.FC<SidebarProps> = ({
       <div className="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-4 max-h-[calc(100vh-80px)]">
         {sections.map((section) => (
           <button
-            key={section.id}
-            onClick={() => setActiveSection(section.id)}
+            key={section._id}
+            onClick={() => setActiveSection(section._id)}
             className={cn(
               "w-full text-left p-3 rounded-xl border transition-all flex items-center gap-4 group relative",
-              activeSection === section.id
+              activeSection === section._id
                 ? "border-primary/50 bg-primary/10 text-primary shadow-[0_0_20px_rgba(37,99,235,0.1)]"
                 : "border-transparent hover:bg-muted text-foreground/70"
             )}
           >
             <div className={cn(
               "flex items-center justify-center min-w-[32px] h-8 rounded-lg border font-bold text-xs transition-colors",
-              activeSection === section.id
+              activeSection === section._id
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border bg-background"
             )}>
-              {section.id}
+              {section.order}
             </div>
             {isOpen && <span className="font-medium truncate">{section.title}</span>}
             {!isOpen && (
