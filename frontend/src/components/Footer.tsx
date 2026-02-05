@@ -55,7 +55,7 @@ const Footer: React.FC = () => {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-50px" }}
-        className="max-w-7xl mx-auto relative h-32 md:h-48 flex items-end overflow-hidden"
+        className="w-full max-w-7xl mx-auto relative h-32 md:h-48 flex items-end overflow-hidden"
       >
          <motion.h2 
             variants={{
@@ -63,7 +63,7 @@ const Footer: React.FC = () => {
               visible: { y: 0 }
             }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="text-[12vw] md:text-[8vw] font-black leading-none select-none pointer-events-none text-foreground mb-0 whitespace-nowrap z-0"
+            className="text-[8vw] font-black leading-none select-none pointer-events-none text-foreground mb-0 whitespace-nowrap z-0 tracking-tighter"
          >
             techlearn<span className="font-light italic font-serif">Solutions</span>
          </motion.h2>
