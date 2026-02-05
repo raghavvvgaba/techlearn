@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Menu } from 'lucide-react';
 import { useTheme } from './ThemeContext';
 
@@ -98,66 +99,68 @@ const CourseContent: React.FC<CourseContentProps> = ({ section, onMenuClick, sta
       </div>
 
       <div className="flex-1 py-8 md:py-12 px-4 md:px-12 space-y-12 overflow-y-auto custom-scrollbar">
-        {!hideContent && content?.history && (
-          <section>
-            <h2 className="text-2xl font-bold mb-6 text-primary/90">History</h2>
-            <p className="text-lg leading-relaxed opacity-80">
-              {content?.history}
-            </p>
-          </section>
-        )}
-
-        {!hideContent && content?.features && content.features.length > 0 && (
-          <section>
-            <h2 className="text-2xl font-bold mb-6 text-primary/90">Features</h2>
-            <ul className="space-y-4 list-disc pl-6 text-lg opacity-80">
-              {content.features.map((feature, index) => (
-                <li key={index}>{feature}</li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {!hideContent && content?.setup && (content.setup.instructions || content.setup.codeExamples?.length > 0 || content.setup.links?.length > 0) && (
-          <section>
-            <h2 className="text-2xl font-bold mb-6 text-primary/90">Setting Up</h2>
-
-            {content.setup.instructions && (
-              <p className="text-lg opacity-80 mb-4 whitespace-pre-line">
-                {content.setup.instructions}
+        <div key={section?._id || 'empty'}>
+          {!hideContent && content?.history && (
+            <section className="mb-12">
+              <h2 className="text-2xl font-bold mb-6 text-primary/90">History</h2>
+              <p className="text-lg leading-relaxed opacity-80">
+                {content?.history}
               </p>
-            )}
+            </section>
+          )}
 
-            {content.setup.codeExamples && content.setup.codeExamples.length > 0 && (
-              <div className="space-y-4">
-                {content.setup.codeExamples.map((code, index) => (
-                  <div
-                    key={index}
-                    className={`code-block ${theme === 'dark' ? 'code-block--dark' : 'code-block--light'} bg-muted/70 p-6 rounded-xl border border-border/50 overflow-x-auto`}
-                  >
-                    <pre className="m-0 text-sm leading-relaxed">
-                      <code className="font-mono whitespace-pre">
-                        {renderHighlightedCode(code)}
-                      </code>
-                    </pre>
-                  </div>
+          {!hideContent && content?.features && content.features.length > 0 && (
+            <section className="mb-12">
+              <h2 className="text-2xl font-bold mb-6 text-primary/90">Features</h2>
+              <ul className="space-y-4 list-disc pl-6 text-lg opacity-80">
+                {content.features.map((feature, index) => (
+                  <li key={index}>{feature}</li>
                 ))}
-              </div>
-            )}
+              </ul>
+            </section>
+          )}
 
-            {content.setup.links && content.setup.links.length > 0 && (
-              <div className="mt-4 space-y-2">
-                {content.setup.links.map((link, index) => (
-                  <p key={index} className="text-lg opacity-80">
-                    <a href={link} className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">
-                      {link}
-                    </a>
-                  </p>
-                ))}
-              </div>
-            )}
-          </section>
-        )}
+          {!hideContent && content?.setup && (content.setup.instructions || content.setup.codeExamples?.length > 0 || content.setup.links?.length > 0) && (
+            <section className="mb-12">
+              <h2 className="text-2xl font-bold mb-6 text-primary/90">Setting Up</h2>
+
+              {content.setup.instructions && (
+                <p className="text-lg opacity-80 mb-4 whitespace-pre-line">
+                  {content.setup.instructions}
+                </p>
+              )}
+
+              {content.setup.codeExamples && content.setup.codeExamples.length > 0 && (
+                <div className="space-y-4">
+                  {content.setup.codeExamples.map((code, index) => (
+                    <div
+                      key={index}
+                      className={`code-block ${theme === 'dark' ? 'code-block--dark' : 'code-block--light'} bg-muted/70 p-6 rounded-xl border border-border/50 overflow-x-auto`}
+                    >
+                      <pre className="m-0 text-sm leading-relaxed">
+                        <code className="font-mono whitespace-pre">
+                          {renderHighlightedCode(code)}
+                        </code>
+                      </pre>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {content.setup.links && content.setup.links.length > 0 && (
+                <div className="mt-4 space-y-2">
+                  {content.setup.links.map((link, index) => (
+                    <p key={index} className="text-lg opacity-80">
+                      <a href={link} className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">
+                        {link}
+                      </a>
+                    </p>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
+        </div>
       </div>
     </div>
   );

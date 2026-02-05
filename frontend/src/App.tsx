@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { motion } from 'framer-motion'
 import { ThemeProvider } from './components/ThemeContext'
 import Sidebar from './components/Sidebar'
 import Navbar from './components/Navbar'
@@ -59,10 +60,14 @@ function Dashboard() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-screen bg-background">
-        <div className="text-center">
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="text-center"
+        >
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
           <p className="text-foreground">Loading course content...</p>
-        </div>
+        </motion.div>
       </div>
     );
   }
@@ -70,7 +75,12 @@ function Dashboard() {
   const statusMessage = error ?? (!activeSection ? 'No course content available.' : undefined);
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden">
+    <motion.div 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      className="flex flex-col h-screen overflow-hidden"
+    >
       <Navbar
         onMenuClick={() => setIsSidebarOpen(true)}
         activeTopic={activeSection?.title}
@@ -88,18 +98,23 @@ function Dashboard() {
 
         <main className="flex-1 overflow-y-auto custom-scrollbar bg-background">
           <div className="flex flex-col min-h-full">
-            <div className="flex-1 bg-card/30 m-4 md:m-8 rounded-3xl border border-border/50 overflow-hidden">
+            <motion.div 
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.2, duration: 0.4 }}
+              className="flex-1 bg-card/30 m-4 md:m-8 rounded-3xl border border-border/50 overflow-hidden"
+            >
                <CourseContent
                 section={activeSection}
                 onMenuClick={() => setIsSidebarOpen(true)}
                 statusMessage={statusMessage}
                />
-            </div>
+            </motion.div>
             <Footer />
           </div>
         </main>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
